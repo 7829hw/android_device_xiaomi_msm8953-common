@@ -70,9 +70,6 @@ PRODUCT_PACKAGES += \
     libvolumelistener \
     libtinycompress
 
-PRODUCT_PACKAGES += \
-    sound_trigger.primary.msm8953
-
 # Audio configuration
 PRODUCT_COPY_FILES += \
 	$(LOCAL_PATH)/audio/audio_effects.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_effects.xml \
@@ -100,20 +97,20 @@ PRODUCT_PACKAGES += \
 $(call soong_config_set_bool,libui,legacy_gralloc,true)
 $(call soong_config_set_bool,surfaceflinger,register_displayservice,true)
 PRODUCT_PACKAGES += \
-    android.hardware.graphics.allocator@2.0-impl \
+    android.hardware.graphics.allocator@2.0-impl:64 \
     android.hardware.graphics.allocator@2.0-service \
     android.hardware.graphics.mapper@2.0-impl-2.1 \
     gralloc.msm8953
 
 PRODUCT_PACKAGES += \
     android.hardware.graphics.composer@2.1-service \
-    hwcomposer.qcom
+    hwcomposer.qcom:64
 
 PRODUCT_PACKAGES += \
     vendor.qti.hardware.memtrack-service
 
 PRODUCT_PACKAGES += \
-    libdisplayconfig
+    libdisplayconfig:64
 
 # DRM
 PRODUCT_PACKAGES += \
@@ -132,11 +129,11 @@ $(call soong_config_set,libfmjni,vendor,qcom)
 
 # GPS / Location
 PRODUCT_PACKAGES += \
-    android.hardware.gnss@2.0-impl-qti \
+    android.hardware.gnss@2.0-impl-qti:64 \
     android.hardware.gnss@2.0-service-qti \
-    libbatching \
-    libgeofencing \
-    libgnss
+    libbatching:64 \
+    libgeofencing:64 \
+    libgnss:64
 
 PRODUCT_PACKAGES += \
     flp.conf \
@@ -241,7 +238,7 @@ PRODUCT_COPY_FILES += \
 
 # QTI fwk-detect
 PRODUCT_PACKAGES += \
-    libvndfwk_detect_jni.qti.vendor # Needed by CNE app
+    libvndfwk_detect_jni.qti.vendor:64 # Needed by CNE app
 
 # Ramdisk
 PRODUCT_PACKAGES += \
@@ -262,7 +259,7 @@ PRODUCT_PACKAGES += \
 
 # Sensors
 PRODUCT_PACKAGES += \
-    android.hardware.sensors@1.0-impl \
+    android.hardware.sensors@1.0-impl:64 \
     android.hardware.sensors@1.0-service
 
 # Soong namespaces
@@ -329,8 +326,8 @@ PRODUCT_COPY_FILES += \
 # Wifi
 PRODUCT_PACKAGES += \
     android.hardware.wifi-service \
-    libcld80211 \
-    libwifi-hal-ctrl \
+    libcld80211:64 \
+    libwifi-hal-ctrl:64 \
     hostapd \
     wcnss_service \
     wificond \
