@@ -440,6 +440,7 @@ service loc_launcher /system/vendor/bin/loc_launcher
     class late_start
     user gps
     group gps
+    capabilities SETGID
     task_profiles ServiceCapacityLow
 
 on property:persist.sys.xtra-daemon.enabled=*
